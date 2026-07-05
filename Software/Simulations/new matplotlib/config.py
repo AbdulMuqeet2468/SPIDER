@@ -43,11 +43,19 @@ LEG_BASES = {
 
 # ── Reach center for each leg (x_center in matplotlib code) ──
 #   How far forward the leg reaches from its base
-LEG_REACH = {
+#   Now divided reach for both X and Y axes.
+X_REACH = {
     'R1':  12,
     'R2':  12,
     'L1': -12,
     'L2': -12,
+}
+
+Y_REACH = {
+    'R1':  5,
+    'R2': -5,
+    'L1':  5,
+    'L2': -5,
 }
 
 # ── Gait phase offsets (fraction of cycle 0.0 → 1.0) ────────

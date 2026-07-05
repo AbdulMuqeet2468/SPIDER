@@ -41,6 +41,7 @@ while vis.is_running():
     vis.begin_frame()
     for name in LEG_ORDER:
         vis.draw_leg(legs[name])
+    vis.draw_support_polygon(legs) #new support polygon feature
     vis.end_frame()
 
     # Optional: print angles every frame (comment out if too noisy)

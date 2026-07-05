@@ -11,7 +11,7 @@
 
 from kinematics import invkin, forward_positions
 from trajectory import get_foot_position
-from config    import LEG_BASES, LEG_REACH, TRAIL_LENGTH
+from config    import LEG_BASES, X_REACH, Y_REACH, TRAIL_LENGTH
 
 
 class Leg:
@@ -22,7 +22,8 @@ class Leg:
         """
         self.name  = name
         self.base  = LEG_BASES[name]      # [x, y, z] on body
-        self.reach = LEG_REACH[name]      # x_center for this leg
+        self.x_reach = X_REACH[name]      # x_center for this leg
+        self.y_reach = Y_REACH[name]      # y_center for this leg
         self.phase = 0.0                  # position in gait cycle (0.0 → 1.0)
 
         # Last computed joint angles (degrees) — for display
@@ -31,8 +32,8 @@ class Leg:
         self.theta_ti = 0.0
 
         # Last foot world position — for trail
-        self.foot_world = [self.base[0] + self.reach,
-                           self.base[1],
+        self.foot_world = [self.base[0] + self.x_reach,
+                           self.base[1] + self.y_reach,
                            self.base[2]]
         self.trail = []
 
@@ -71,7 +72,7 @@ class Leg:
             self.trail.pop(0)
 
     # ── Advance one timestep in the gait cycle ────────────────
-    def step(self, phase_increment, theta_rotation, x_center=None):
+    def step(self, phase_increment, theta_rotation, x_center=None, y_center=None):
         """
         Advance this leg's phase by phase_increment,
         then call goto_point() with the trajectory position.
@@ -80,12 +81,16 @@ class Leg:
                           (controls speed — larger = faster)
         theta_rotation  : direction of travel in degrees
         x_center        : override reach center (optional)
+        y_center        : override reach center (optional)
         """
         if x_center is None:
-            x_center = self.reach
+            x_center = self.x_reach
+
+        if y_center is None:
+            y_center = self.y_reach
 
         self.phase = (self.phase + phase_increment) % 1.0
-        x, y, z   = get_foot_position(self.phase, theta_rotation, x_center)
+        x, y, z   = get_foot_position(self.phase, theta_rotation, x_center, y_center)
         self.goto_point(x, y, z)
 
     def set_phase(self, phase):
